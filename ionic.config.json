@@ -1,0 +1,7 @@
+{
+  "name": "ServiceManager",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
