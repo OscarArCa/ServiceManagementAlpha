@@ -1,0 +1,94 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>Services</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons slot="start">
+            <app-filter-service></app-filter-service>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-buttons>
+    <app-search></app-search>
+  </ion-buttons>
+
+  <ion-card *ngFor="let _ of [].constructor(5); let i = index" button (click)="clickCard()">
+
+    <div class="contend-card-header">
+      <ion-label class="lb-service-title">Nombre del servicio</ion-label>
+      <div class="content-status">
+        <ion-label class="lb-status">Privado</ion-label>
+      </div>
+      <ion-icon name="help-outline"></ion-icon>
+    </div>
+
+    <ion-label class="lb-owner-name">Creador: Juan Pancho Villa de Salazar</ion-label>
+
+    <div class="content-between">
+      <div class="content-primary">
+        <ion-thumbnail>
+          <ion-img src="/assets/Logo.png">patata</ion-img>
+        </ion-thumbnail>
+        <ion-label class="lb-price">S/.25 000.13</ion-label>
+      </div>
+
+      <div class="content-secondary">
+
+        <div class="content-data">
+          <div class="content-lb-data-one">
+            <ion-label >Naturaleza:</ion-label>
+          </div>
+          <div class="content-lb-data-two">
+            <ion-label>Variable</ion-label>
+          </div>
+        </div>
+
+        <div class="content-data">
+          <div class="content-lb-data-one">
+            <ion-label >Repartición:</ion-label>
+          </div>
+          <div class="content-lb-data-two">
+            <ion-label>por acuerdo</ion-label>
+          </div>
+        </div>
+
+        <div class="content-data">
+          <div class="content-lb-data-one">
+            <ion-label >Detalle de pago:</ion-label>
+          </div>
+          <div class="content-lb-data-two">
+            <ion-label>15 dias</ion-label>
+          </div>
+        </div>
+
+        <div class="content-data">
+          <div class="content-lb-data-one">
+            <ion-label >Afiliados:</ion-label>
+          </div>
+          <div class="content-lb-data-two">
+            <ion-label>5</ion-label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </ion-card>
+</ion-content>
+

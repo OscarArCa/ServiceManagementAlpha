@@ -1,0 +1,116 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>Details Service</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons (click)="btnReturn()">
+            <app-button-back></app-button-back>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-card class="card-content">
+    <div class="card-content-header">
+      <ion-label>Nota</ion-label>
+    </div>
+    <div class="card-content-note">
+      <p>
+        Pagos de la SUNAT por importación de
+        productos para la tienda ImportacionesGood.
+        (o.o)//  IMPORTANTE!!!
+        Este es un servicio privado, favor de no invitar a desconocidos.
+        En caso de problemas o consulta avisanos al privado.
+      </p>
+    </div>
+  </ion-card>
+
+  <div class="buttons-container">
+    <ion-button class="btn-actions">Reportar</ion-button>
+    <ion-button class="btn-actions">Salir</ion-button>
+  </div>
+
+  <div class="content-description">
+
+    <ion-label class="lb-owner-name">Creador: Juan Pancho Villa de Salazar</ion-label>
+
+    <div class="content-lb-data">
+
+      <ion-label class="lb-primary">Naturaleza de pago:</ion-label>
+      <ion-label class="lb-secondary">variable</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Repartición:</ion-label>
+      <ion-label class="lb-secondary">Equitativa</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Modalidad de pago:</ion-label>
+      <ion-label class="lb-secondary">Periódico</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Detalle de pago:</ion-label>
+      <ion-label class="lb-secondary">15 dias</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Afiliados:</ion-label>
+      <ion-label class="lb-secondary">5</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Monto:</ion-label>
+      <ion-label class="lb-secondary">S/. 25.000.13</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Visibilidad:</ion-label>
+      <ion-label class="lb-secondary">Privado</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Reportes:</ion-label>
+      <ion-label class="lb-secondary">1</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Fecha de creación:</ion-label>
+      <ion-label class="lb-secondary">03/01/2026</ion-label>
+    </div>
+
+  </div>
+
+  <div class="content-description">
+    <ion-label class="title-green">Afiliados</ion-label>
+  </div>
+
+  <ion-card *ngFor="let _ of [].constructor(5); let i = index" class="card-contend-affiliates">
+    <div class="content-primary">
+      <ion-thumbnail>
+        <ion-img src="assets/Logo.png"></ion-img>
+      </ion-thumbnail>
+    </div>
+
+    <div class="content-secondary">
+      <ion-label class="lb-name">Jose Mariano del Rosario Armenes</ion-label>
+      <ion-label class="lb-email">Email@gmail.com</ion-label>
+    </div>
+  </ion-card>
+</ion-content>

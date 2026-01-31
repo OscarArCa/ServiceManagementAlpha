@@ -1,0 +1,51 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>Pay History</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons>
+            <app-filter-service></app-filter-service>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-buttons>
+    <app-search></app-search>
+  </ion-buttons>
+
+  <ion-card *ngFor="let _ of [].constructor(5); let i = index" (click)="clickCard()">
+    <div class="content-primary">
+      <ion-thumbnail>
+        <ion-img src="assets/Logo.png"></ion-img>
+      </ion-thumbnail>
+    </div>
+
+    <div class="content-secondary">
+      <ion-label class="lb-service-name">Nombre del servicio pagado</ion-label>
+      <ion-label class="lb-name-user">Jose Mariano del Rosario Armenes</ion-label>
+      <div class="content-lb">
+        <ion-label class="lb-price">S/. 250.25</ion-label>
+        <ion-label class="lb-date">12:38  -  22/01/2026</ion-label>
+      </div>
+    </div>
+  </ion-card>
+
+</ion-content>
+

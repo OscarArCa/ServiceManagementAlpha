@@ -1,0 +1,56 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>Reports</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons slot="start">
+            <app-filter-service></app-filter-service>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-buttons>
+    <app-search></app-search>
+  </ion-buttons>
+
+  <ion-card *ngFor="let _ of [].constructor(5); let i = index">
+    <div class="content-header-card">
+      <ion-label>ID REPORT</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+
+      <ion-label class="lb-primary">Reportado por:</ion-label>
+      <ion-label class="lb-secondary">Nombre de la persona</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Reportado:</ion-label>
+      <ion-label class="lb-secondary">Nombre de la persona</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Fecha y hora:</ion-label>
+      <ion-label class="lb-secondary">22/01/2026 - 13:10</ion-label>
+    </div>
+    <ion-button (click)="btnClick()">Ver mas</ion-button>
+  </ion-card>
+
+</ion-content>

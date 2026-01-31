@@ -1,0 +1,37 @@
+.search-card {
+  margin: 5px;
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+}
+
+.search-input {
+  flex: 1;
+  --padding-start: 16px;
+  --padding-end: 16px;
+  --background: transparent;
+  font-size: 15px;
+}
+
+.search-button {
+  height: 48px;
+  width: 48px;
+  margin: 0;
+  border-radius: 0;
+  background: #0d47a1;
+  color: #fff;
+}
+
+ion-input {
+  --highlight-height: 0;
+}
+
+ion-icon {
+  width: 25px;
+  height: 25px;
+}
+
+

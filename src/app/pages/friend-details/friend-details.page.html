@@ -1,0 +1,131 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>User details</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons (click)="btnReturn()">
+            <app-button-back></app-button-back>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+
+  <ion-card class="card-header">
+    <div class="logo-content">
+      <ion-thumbnail class="thm-one">
+        <ion-img src="assets/Logo.png"></ion-img>
+      </ion-thumbnail>
+    </div>
+    <div class="data-content">
+      <ion-label>Jose Mariano del Rosario Armenes</ion-label>
+    </div>
+  </ion-card>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="buttons-container">
+    <ion-button class="btn-red">Reportar</ion-button>
+  </div>
+
+  <div class="content-title">
+    <ion-label class="title">Datos de usuario</ion-label>
+  </div>
+
+  <div class="content-data-user">
+
+    <div class="primary-column">
+
+      <ion-textarea labelPlacement="floating" value="+51 943363296" [readonly]="true" label="Celular">
+      </ion-textarea>
+
+      <ion-textarea labelPlacement="floating" value="24 años" [readonly]="true" label="Edad">
+      </ion-textarea>
+
+      <ion-textarea labelPlacement="floating" value="Campoy, a una cuadra de Totus, Calle 6" [readonly]="true" label="Dirección">
+      </ion-textarea>
+
+      <ion-textarea labelPlacement="floating" value="Lima / Lima / San Juan de Lurigancho" [readonly]="true" label="Ubigeo">
+      </ion-textarea>
+
+    </div>
+
+    <div class="secondary-column">
+
+      <ion-textarea labelPlacement="floating" value="76510989" [readonly]="true" label="DNI">
+      </ion-textarea>
+
+      <ion-textarea labelPlacement="floating" value="O.Arias76510989@gmail.com" [readonly]="true" label="Email">
+      </ion-textarea>
+
+      <ion-textarea labelPlacement="floating" value="Perú" [readonly]="true" label="País">
+      </ion-textarea>
+
+      <ion-textarea labelPlacement="floating" value="Si-Soy-Chingón-Y-Me-La-Pelas" [readonly]="true" label="Contraseña">
+      </ion-textarea>
+
+    </div>
+
+  </div>
+
+
+  <div class="content-title">
+    <ion-label class="title">Amigos en común</ion-label>
+  </div>
+
+  <ion-card *ngFor="let _ of [].constructor(3); let i = index" class="card-contend-affiliates">
+    <div class="content-primary">
+      <ion-thumbnail class="thm-two">
+        <ion-img src="assets/Logo.png"></ion-img>
+      </ion-thumbnail>
+    </div>
+
+    <div class="content-secondary">
+      <ion-label class="lb-name">Jose Mariano del Rosario Armenes</ion-label>
+      <ion-label class="lb-email">Email@gmail.com</ion-label>
+    </div>
+  </ion-card>
+
+  <div class="content-title">
+    <ion-label class="title">Servicios creados</ion-label>
+  </div>
+
+  <ion-card class="card-green">
+    <ion-label class="card-label-green">18</ion-label>
+  </ion-card>
+
+  <div class="content-title">
+    <ion-label class="title">Servicios en común</ion-label>
+  </div>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col size="6" *ngFor="let _ of [].constructor(2); let i = index">
+        <ion-card class="card-content">
+          <div class="card-content-header-one">
+            <ion-label>Servicios Integrales del Hogar (titulo largo)</ion-label>
+          </div>
+          <div class="card-content-owner">
+            <ion-label class="card-subtitle">Creador: </ion-label><ion-label class="owner-text">Jose Mariano del Rosario Armenes XDXDXDX</ion-label>
+          </div>
+          <div class="card-content-mounth">
+            <ion-label class="card-subtitle">Monto: </ion-label><ion-label class="mouth-text">S/. 25,000.13</ion-label>
+          </div>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+
+</ion-content>

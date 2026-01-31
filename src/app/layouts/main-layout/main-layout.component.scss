@@ -1,0 +1,46 @@
+ion-toolbar {
+  background: #023E8A;
+}
+
+ion-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+}
+
+.container-avatar{
+  background: url("/assets/Main-fond.png") center center no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 30%;
+  margin: 0;
+}
+
+ion-thumbnail {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin-bottom: 5px;
+  background: #616e7e;
+}
+
+.label-header-one{
+  margin: 10px;
+  font-weight: bold;
+  color: black;
+}
+
+.label-header-two{
+  margin: 10px;
+  font-weight: bold;
+  color: #023E8A;
+}
+
+ion-icon{
+  color: black;
+}

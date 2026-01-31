@@ -1,0 +1,133 @@
+ion-title{
+  width: 75vw;
+}
+
+app-search{
+  width: 100%;
+}
+
+ion-card{
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  border-radius: 20px;
+}
+
+.contend-card-header{
+  width: 100%;
+  height: 35px;
+  background: #4CAF50;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  color: white;
+  padding: 5px;
+}
+
+.lb-service-title{
+  width: 80%;
+  margin: 3px;
+}
+.content-status{
+  border-radius: 10px;
+  background: #E03213;
+  width: 20%;
+  height: 70%;
+  margin: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+ion-icon{
+  width: 5%;
+  height: 70%;
+  margin: 3px;
+  background: #023E8A;
+  border-radius: 2px;
+}
+
+.lb-owner-name{
+  width: 96%;
+  background: #023E8A;
+  color: white;
+  padding-left: 10px;
+  padding-right: 10px;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  margin: 5px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+}
+
+
+ion-thumbnail{
+  width: 80px;
+  height:80px;
+  margin: 5px;
+}
+
+.lb-price{
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.content-between{
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  width: 100%;
+  height: 150px;
+}
+
+.content-primary{
+  padding: 3px;
+  width: 30%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.content-secondary{
+  padding: 5px;
+  width: 70%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.content-data{
+  width: 100%;
+  margin: 5px;
+  border-radius: 20px;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+  box-shadow: 2px 2px 2px rgba(0,0,0,0.4);
+}
+
+.content-lb-data-one{
+  width: 50%;
+  color: white;
+  background: #023E8A;
+  padding: 5px;
+  -webkit-border-top-left-radius: 10px;
+  -webkit-border-bottom-left-radius: 10px;
+
+}
+
+.content-lb-data-two{
+  width: 45%;
+  color: #023E8A;
+  background: white;
+  padding: 5px;
+  -webkit-border-top-right-radius: 10px;
+  -webkit-border-bottom-right-radius: 10px;
+}

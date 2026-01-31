@@ -1,0 +1,96 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>DashBoard</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons slot="start">
+            <app-notifications></app-notifications>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="content-row-one">
+
+    <ion-label class="label-row-one"><ion-icon name="person-outline"></ion-icon># Amigos</ion-label> <ion-label class="label-row-one"><ion-icon name="cube-outline"></ion-icon># Servicios</ion-label>
+
+  </div>
+
+  <div class="content-card-one">
+
+    <ion-card class="card-row-one">
+      <ion-label class="label-space">25</ion-label>
+    </ion-card>
+
+    <ion-card class="card-row-one">
+      <ion-label class="label-space">15</ion-label>
+    </ion-card>
+
+  </div>
+
+  <div class="content-row-two">
+    <ion-label class="label-row-two"><ion-icon name="warning-outline"></ion-icon>Servicios</ion-label>
+  </div>
+
+  <div class="content-card-two">
+
+    <ion-card class="card-row-two">
+      <ion-label class="card-label-two-primary"><ion-icon name="person-outline"></ion-icon>Usuarios</ion-label>
+      <ion-label class="card-label-two-secondary">3</ion-label>
+    </ion-card>
+
+    <ion-card class="card-row-two">
+      <ion-label class="card-label-two-primary"><ion-icon name="cube-outline"></ion-icon>Servicios</ion-label>
+      <ion-label class="card-label-two-secondary">25</ion-label>
+    </ion-card>
+
+    <ion-card class="card-row-two">
+      <ion-label class="card-label-two-primary"><ion-icon name="globe-outline"></ion-icon>Total</ion-label>
+      <ion-label class="card-label-two-secondary">28</ion-label>
+    </ion-card>
+
+  </div>
+
+  <div class="content-row-three">
+
+    <ion-label class="label-row-three"><ion-icon name="card-outline"></ion-icon>Pagos realizados</ion-label>
+
+  </div>
+
+  <div class="content-card-three">
+
+    <ion-card class="card-row-three-primary">
+      <ion-label class="label-space">Hoy</ion-label>
+      <ion-label class="label-space">2</ion-label>
+    </ion-card>
+
+    <ion-card class="card-row-three-secondary">
+      <ion-label class="label-space">Total</ion-label>
+      <ion-label class="label-space">214</ion-label>
+    </ion-card>
+
+  </div>
+
+  <div class="content-row-two">
+    <ion-label class="label-row-two"><ion-icon name="warning-outline"></ion-icon>Total a pagar este mes</ion-label>
+  </div>
+
+  <ion-card class="card-green">
+    <ion-label class="card-label-green"><ion-icon name="globe-outline"></ion-icon>S/. 3240.18</ion-label>
+  </ion-card>
+</ion-content>

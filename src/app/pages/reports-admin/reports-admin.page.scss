@@ -1,0 +1,83 @@
+ion-title{
+  width: 75vw;
+}
+
+ion-content{
+  width: 100vw;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+app-search{
+  width: 100%;
+}
+
+ion-card{
+  height: 135px;
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  align-items: center;
+  border-radius: 20px;
+}
+
+.content-header-card{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  background: #023E8A;
+  color: white;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-size: 12px;
+}
+
+.content-lb-data{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 95%;
+  border-radius: 10px;
+  margin-bottom: 3px;
+  margin-top: 3px;
+  box-shadow: 1px 1px 5px rgba(0,0,0,0.3);
+}
+
+.lb-primary{
+  color: white;
+  background: #616e7e;
+  width: 35%;
+  height: 100%;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 5px;
+  -webkit-border-bottom-left-radius: 10px;
+  -webkit-border-top-left-radius: 10px;
+}
+
+.lb-secondary{
+  color: #616e7e;
+  width: 75%;
+  height: 100%;
+  padding-top: 3px;
+  padding-bottom: 3px;
+  padding-left: 5px;
+  font-weight: bold;
+}
+
+
+ion-button::part(native) {
+  border-radius: 10px;
+  background: #4CAF50;
+  width: 90px;
+  min-height: 24px;
+  height: 24px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  font-size: 10px;
+}
+

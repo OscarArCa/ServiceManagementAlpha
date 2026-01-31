@@ -1,0 +1,65 @@
+<ion-menu contentId="main-content">
+  <ion-header>
+    <ion-toolbar>
+      <ion-title>Service Manager</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-content>
+
+    <ion-card class="container-avatar">
+      <ion-thumbnail>
+        <ion-img src="./assets/icon/favicon.png"></ion-img>
+      </ion-thumbnail>
+      <ion-label class="label-header-one">Juan Ernesto Jacinto morales Rojas</ion-label>
+      <ion-label class="label-header-two">Bienvenido!!!</ion-label>
+    </ion-card>
+
+    <ion-list>
+      <ion-menu-toggle auto-hide="false">
+
+        <ion-list>
+          <ion-item routerLink="/admin/home">
+            <ion-icon name="home-outline" slot="start"></ion-icon>
+            <ion-label>Dashboard</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/admin/services">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            <ion-label>Services</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/admin/users">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            <ion-label>Users</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/admin/history">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            <ion-label>Pay history</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/admin/reports">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            <ion-label>Reports</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/admin/reports">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            <ion-label>Profile</ion-label>
+          </ion-item>
+
+          <ion-item routerLink="/admin/reports">
+            <ion-icon name="people-outline" slot="start"></ion-icon>
+            <ion-label>Exit</ion-label>
+          </ion-item>
+
+        </ion-list>
+      </ion-menu-toggle>
+    </ion-list>
+  </ion-content>
+</ion-menu>
+
+<div class="ion-page" id="main-content">
+  <ion-router-outlet></ion-router-outlet>
+</div>

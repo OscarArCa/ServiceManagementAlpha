@@ -1,0 +1,102 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>Report Details</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons (click)="btnReturn()">
+            <app-button-back></app-button-back>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="content-description">
+    <ion-label class="title-blue">ID: #56GFD54F5</ion-label>
+  </div>
+
+  <ion-card class="card-content">
+    <div class="card-content-header">
+      <ion-label>Reportado</ion-label>
+    </div>
+    <div class="card-content-note">
+      <div class="logo-content">
+        <ion-thumbnail>
+          <ion-img src="assets/Logo.png"></ion-img>
+        </ion-thumbnail>
+      </div>
+      <div class="data-content">
+        <ion-label>Superintendencia Nacional de Aduanas y de Administración Tributaria</ion-label>
+      </div>
+    </div>
+  </ion-card>
+
+  <div class="content-description">
+
+    <div class="content-lb-data">
+
+      <ion-label class="lb-primary">Numero de precedentes:</ion-label>
+      <ion-label class="lb-secondary">2</ion-label>
+    </div>
+
+  </div>
+
+  <div class="content-description">
+    <ion-label class="title-green">Detalles</ion-label>
+  </div>
+
+  <div class="content-description">
+
+    <div class="content-lb-data">
+
+      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
+      <ion-label class="lb-secondary-blue">2</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+
+      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
+      <ion-label class="lb-secondary-blue">2</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+
+      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
+      <ion-label class="lb-secondary-blue">2</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+
+      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
+      <ion-label class="lb-secondary-blue">2</ion-label>
+    </div>
+
+    <div class="content-lb-data-special">
+
+      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
+      <ion-label class="lb-secondary-blue">El motivo por el cual estas reportando el servicio o persona y jodes a los admins por trivialidades sin sentido.</ion-label>
+    </div>
+
+  </div>
+
+  <div class="buttons-container">
+    <ion-button class="btn-green">Resuelto</ion-button>
+    <ion-button class="btn-red">Anunciar</ion-button>
+  </div>
+
+</ion-content>

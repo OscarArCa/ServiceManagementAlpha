@@ -1,0 +1,45 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>Details Service</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons (click)="btnReturn()">
+            <app-button-back></app-button-back>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+
+  <ion-card class="card-header">
+    <div class="logo-content" (click)="btnGoDetails()">
+      <ion-thumbnail>
+        <ion-img src="assets/Logo.png"></ion-img>
+      </ion-thumbnail>
+    </div>
+    <div class="data-content">
+      <ion-label>Jose Mariano del Rosario Armenes</ion-label>
+    </div>
+  </ion-card>
+
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <app-message-list></app-message-list>
+
+  <app-chat-footer></app-chat-footer>
+
+</ion-content>
