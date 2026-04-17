@@ -7,56 +7,78 @@
 
   <ion-content>
 
-    <ion-card class="container-avatar">
-      <ion-thumbnail>
-        <ion-img src="./assets/icon/favicon.png"></ion-img>
-      </ion-thumbnail>
-      <ion-label class="label-header-one">Juan Ernesto Jacinto morales Rojas</ion-label>
-      <ion-label class="label-header-two">Bienvenido!!!</ion-label>
-    </ion-card>
+    <div class="ContentPrimary">
 
-    <ion-list>
-      <ion-menu-toggle auto-hide="false">
 
-        <ion-list>
-          <ion-item routerLink="/admin/home">
-            <ion-icon name="home-outline" slot="start"></ion-icon>
-            <ion-label>Dashboard</ion-label>
-          </ion-item>
+      <ion-card class="container-avatar">
+        <ion-thumbnail>
+          <ion-img [src]="'data:' + u?.fotos?.tipoFormato + ';base64,' + u?.fotos?.foto"></ion-img>
+        </ion-thumbnail>
+        <ion-label class="label-header-one">{{ u?.nombres + " " + u?.apellidos }}</ion-label>
+        <ion-label class="label-header-two">Bienvenido!!!</ion-label>
+      </ion-card>
 
-          <ion-item routerLink="/admin/services">
-            <ion-icon name="people-outline" slot="start"></ion-icon>
-            <ion-label>Services</ion-label>
-          </ion-item>
 
-          <ion-item routerLink="/admin/users">
-            <ion-icon name="people-outline" slot="start"></ion-icon>
-            <ion-label>Users</ion-label>
-          </ion-item>
 
-          <ion-item routerLink="/admin/history">
-            <ion-icon name="people-outline" slot="start"></ion-icon>
-            <ion-label>Pay history</ion-label>
-          </ion-item>
+      <ion-list class=" l-one">
+        <ion-menu-toggle auto-hide="false">
 
-          <ion-item routerLink="/admin/reports">
-            <ion-icon name="people-outline" slot="start"></ion-icon>
-            <ion-label>Reports</ion-label>
-          </ion-item>
+          <ion-list>
+            <ion-item [routerLink]="MyRol() === 'admin'? '/admin/home' : '/user/home'">
 
-          <ion-item routerLink="/admin/reports">
-            <ion-icon name="people-outline" slot="start"></ion-icon>
-            <ion-label>Profile</ion-label>
-          </ion-item>
+              <ion-label class="rLink">
+                <ion-icon name="home-outline" slot="start"></ion-icon>
+                Dashboard
+              </ion-label>
+            </ion-item>
 
-          <ion-item routerLink="/admin/reports">
-            <ion-icon name="people-outline" slot="start"></ion-icon>
-            <ion-label>Exit</ion-label>
-          </ion-item>
+            <ion-item [routerLink]="MyRol() === 'admin'? '/admin/services' : '/user/services'">
+              <ion-label class="rLink">
+                <ion-icon name="people-outline" slot="start"></ion-icon>
+                Services
+              </ion-label>
+            </ion-item>
 
-        </ion-list>
-      </ion-menu-toggle>
-    </ion-list>
+            <ion-item [routerLink]="MyRol() === 'admin'? '/admin/users' : '/user/friends'">
+              <ion-label class="rLink">
+                <ion-icon name="people-outline" slot="start"></ion-icon>
+                {{ MyRol() === 'admin'? 'Users' : 'Friends'}}
+              </ion-label>
+            </ion-item>
+
+            <ion-item [routerLink]="MyRol() === 'admin'? '/admin/history' : '/user/history'">
+              <ion-label class="rLink">
+                <ion-icon name="people-outline" slot="start"></ion-icon>
+                Pay history
+              </ion-label>
+            </ion-item>
+
+            <ion-item [routerLink]="MyRol() === 'admin'? '/admin/reports' : '/user/afiliate'">
+              <ion-label class="rLink">
+                <ion-icon name="people-outline" slot="start"></ion-icon>
+                {{ MyRol() === 'admin'? 'Reports' : 'Affiliate'}}
+              </ion-label>
+            </ion-item>
+
+          </ion-list>
+
+          <ion-list class="contentSecondary">
+            <ion-item routerLink="/admin/profile">
+              <ion-icon name="people-outline" slot="start"></ion-icon>
+              <ion-label class="rLink">Profile</ion-label>
+            </ion-item>
+
+            <ion-item routerLink="/login">
+              <ion-icon name="people-outline" slot="start"></ion-icon>
+              <ion-label class="rLink">Exit</ion-label>
+            </ion-item>
+          </ion-list>
+
+        </ion-menu-toggle>
+      </ion-list>
+
+    </div>
+
   </ion-content>
 </ion-menu>
 

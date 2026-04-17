@@ -41,6 +41,13 @@ ion-thumbnail{
   height: 60px;
 }
 
+ion-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
 .content-secondary{
   display: flex;
   flex-direction: column;
@@ -80,4 +87,21 @@ ion-thumbnail{
   color: #616e7e;
   font-weight: bold;
   font-size: 12px;
+}
+
+ion-segment{
+  -webkit-border-bottom-left-radius: 10px;
+  -webkit-border-bottom-right-radius: 10px;
+  background: white;
+  margin-bottom: 10px;
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+ion-segment-button{
+  color: #616e7e;
+}
+
+ion-segment-button.segment-button-checked {
+  background: rgba(2, 62, 138, 0.90);
+  color: white;
 }

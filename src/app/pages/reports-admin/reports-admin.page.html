@@ -27,30 +27,32 @@
 <ion-content [fullscreen]="true">
 
   <ion-buttons>
-    <app-search></app-search>
+    <app-search
+      (Search)="handleSearch($event)"
+    pholder="reportes"></app-search>
   </ion-buttons>
 
-  <ion-card *ngFor="let _ of [].constructor(5); let i = index">
+  <ion-card *ngFor="let report of reports">
     <div class="content-header-card">
-      <ion-label>ID REPORT</ion-label>
+      <ion-label>#RP{{report.id}}</ion-label>
     </div>
 
     <div class="content-lb-data">
 
       <ion-label class="lb-primary">Reportado por:</ion-label>
-      <ion-label class="lb-secondary">Nombre de la persona</ion-label>
+      <ion-label class="lb-secondary">{{ report.denunciante.nombres + " " + report.denunciante.apellidos }}</ion-label>
     </div>
 
     <div class="content-lb-data">
-      <ion-label class="lb-primary">Reportado:</ion-label>
-      <ion-label class="lb-secondary">Nombre de la persona</ion-label>
+      <ion-label class="lb-primary-red">Reportado:</ion-label>
+      <ion-label class="lb-secondary">{{ report.denunciado.nombres + " " + report.denunciado.apellidos}}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Fecha y hora:</ion-label>
-      <ion-label class="lb-secondary">22/01/2026 - 13:10</ion-label>
+      <ion-label class="lb-secondary">{{report.createdAt | date: 'dd/MM-yyyy - HH:mm'}}</ion-label>
     </div>
-    <ion-button (click)="btnClick()">Ver mas</ion-button>
+    <ion-button (click)="btnClick(report.id, report.denunciado.id)">Ver mas</ion-button>
   </ion-card>
 
 </ion-content>

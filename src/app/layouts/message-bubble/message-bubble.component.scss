@@ -1,27 +1,46 @@
 .bubble {
   width: max-content;
   max-width: 66vw;
-  padding: 7px;
+  padding: 10px; /* Un poco más de aire */
   margin: 10px;
-  background: rgba(2, 62, 138, 0.2);
-  -webkit-border-bottom-left-radius: 10px;
-  -webkit-border-top-left-radius: 10px;
-  -webkit-border-top-right-radius: 10px;
-  box-shadow: 2px 2px 6px rgba(0,0,0,0.5);
-}
-
-.text{
+  background: #e1e1e1; /* Color gris suave para el amigo */
   color: black;
-  font-weight: bold;
-  margin-bottom: 7px;
+  /* Bordes para el mensaje del AMIGO (Izquierda) */
+  border-radius: 15px 15px 15px 0px;
+  box-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+  transition: all 0.2s ease;
 }
 
-.time{
+/* Cuando el mensaje es MÍO */
+.bubble.mine {
+  margin-left: auto; /* Empuja la burbuja a la derecha */
+  background: rgba(2, 62, 138, 0.8); /* Tu color azul pero más sólido */
+  color: white;
+  /* Invertimos el radio del borde para el pico a la derecha */
+  border-radius: 15px 15px 0px 15px;
+}
+
+.text {
+  font-weight: 500; /* Bold era un poco mucho para mensajes largos */
+  margin-bottom: 7px;
+  word-wrap: break-word; /* Crucial para que el texto no se salga */
+}
+
+/* Cambiamos el color del texto si es mío */
+.mine .text {
+  color: white;
+}
+
+.time {
   width: 100%;
   display: flex;
   justify-content: end;
   align-items: center;
   color: #616e7e;
-  font-weight: bold;
-  font-size: 12px;
+  font-size: 10px;
+}
+
+/* Hora más clara si el fondo es oscuro */
+.mine .time {
+  color: rgba(255, 255, 255, 0.7);
 }

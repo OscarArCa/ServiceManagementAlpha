@@ -1,86 +1,66 @@
 .content {
-  width: 100vw;
-  padding: 10px;
   position: fixed;
   bottom: 0;
   left: 0;
   width: 100%;
-  height: 70px;
+  height: 70px; /* Altura fija total */
   display: flex;
-  align-items: center;
-  justify-content: center;
+  align-items: center; /* Todo centrado verticalmente */
+  padding: 0 10px;
+  background: #f9f9f9;
   z-index: 10;
 }
 
-.btn-clip{
-  --background: #c1cfe2;
-  --border-radius: 10px;
-  --padding-start: 0;
-  --padding-end: 0;
-  --padding-top: 0;
-  --padding-bottom: 0;
-  color: black;
-  width: 45px;
-  height: 45px;
+.clip-container {
+  display: flex;
+  align-items: center;
 }
 
-ion-button ::part(native){
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  --min-height: 45px;
+.btn-clip {
+  --background: #c1cfe2;
+  --border-radius: 12px;
+  width: 50px;
+  height: 50px;
+  margin: 0;
+  color: black;
 }
 
 .input-card {
   display: flex;
-  width: 100%;
-  margin: 5px;
-  display: flex;
+  flex-grow: 1;
   align-items: center;
+  height: 50px; /* Altura fija del card */
   background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  margin-left: 10px;
   overflow: hidden;
 }
 
 .box-input {
-  width: 100%;
-  --min-height: 45px;
-  height: 45px;
-  min-height: 45px;
-
-  --padding-top: 0px;
-  --padding-bottom: 0px;
-  --padding-start: 16px;
-  --padding-end: 16px;
-
-  font-size: 15px;
-}
-
-.box-input::part(native) {
-  height: 45px;
-  line-height: 45px;
-}
-
-.send-button {
-  --padding-start: 0;
-  --padding-end: 0;
-  --padding-top: 0;
-  --padding-bottom: 0;
-  width: 45px;
-  height: 45px;
-  margin: 0;
-  border-radius: 0;
-  --background: #c1cfe2;
-  color: black;
-}
-
-ion-textarea{
+  --padding-start: 15px;
+  --padding-top: 15px; /* Ajuste para centrar texto en altura fija */
+  height: 50px;
+  font-size: 16px;
   --highlight-height: 0;
 }
 
+/* TAMAÑO DE ICONOS */
 ion-icon {
-  width: 25px;
-  height: 25px;
+  font-size: 30px !important; /* Forzamos el tamaño grande */
+  color: #333;
 }
 
+.send-button {
+  width: 50px;
+  height: 50px;
+  --background: #c1cfe2;
+  --border-radius: 0; /* Ocupa el final del card blanco */
+  margin: 0;
+  color: black;
+}
+
+/* Ajuste específico para el icono de enviar si lo quieres un pelo más pequeño que el clip */
+.send-button ion-icon {
+  font-size: 26px !important;
+}

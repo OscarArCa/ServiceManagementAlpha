@@ -15,7 +15,7 @@
 
         <td class="Icon">
           <ion-buttons>
-            <app-filter-service></app-filter-service>
+            <app-filter-service [typeFilter]="'historial'"></app-filter-service>
           </ion-buttons>
         </td>
 
@@ -26,23 +26,37 @@
 
 <ion-content [fullscreen]="true">
 
+  <ion-segment [(ngModel)]="typeReques" (ionChange)="cargarDatos()">
+
+    <ion-segment-button value="Realizados" >
+      <ion-label>Pagos realizados</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="Recibidos">
+      <ion-label>Pagos recibidos</ion-label>
+    </ion-segment-button>
+
+  </ion-segment>
+
   <ion-buttons>
-    <app-search></app-search>
+    <app-search
+      (Search)="handleSearch($event)"
+    pholder="vouchers"></app-search>
   </ion-buttons>
 
-  <ion-card *ngFor="let _ of [].constructor(5); let i = index" (click)="clickCard()">
+  <ion-card *ngFor="let vaucher of vouchers" (click)="clickCard(vaucher.id)">
     <div class="content-primary">
       <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+        <ion-img [src]="'data:'+ vaucher?.service?.logo?.tipoFormato + ';base64,' + vaucher?.service?.logo?.logo"></ion-img>
       </ion-thumbnail>
     </div>
 
     <div class="content-secondary">
-      <ion-label class="lb-service-name">Nombre del servicio pagado</ion-label>
-      <ion-label class="lb-name-user">Jose Mariano del Rosario Armenes</ion-label>
+      <ion-label class="lb-service-name">{{ vaucher?.service?.nombre }}</ion-label>
+      <ion-label class="lb-name-user">{{ typeReques === 'Realizados' ? vaucher?.service?.usuario?.nombres + " " + vaucher?.service?.usuario?.apellidos : vaucher?.usuario?.nombres + " " + vaucher?.usuario?.apellidos }}</ion-label>
       <div class="content-lb">
-        <ion-label class="lb-price">S/. 250.25</ion-label>
-        <ion-label class="lb-date">12:38  -  22/01/2026</ion-label>
+        <ion-label class="lb-price">S/. {{vaucher.monto}}</ion-label>
+        <ion-label class="lb-date">{{ vaucher.createdAt | date: 'HH:mm - dd/MM/yyyy' }}</ion-label>
       </div>
     </div>
   </ion-card>

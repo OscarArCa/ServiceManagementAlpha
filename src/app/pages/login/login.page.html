@@ -12,26 +12,27 @@
 
       <tr>
         <td>
-          <ion-input placeholder="Ingresar email"></ion-input>
+          <ion-input [(ngModel)]="email" type="email" placeholder="Ingresar email"></ion-input>
         </td>
       </tr>
 
       <tr>
         <td>
-          <ion-input placeholder="Ingresar contraseña"></ion-input>
+          <ion-input [(ngModel)]="password" type="password" placeholder="Ingresar contraseña"></ion-input>
         </td>
       </tr>
 
+
       <tr>
         <td>
-          <ion-button routerLink="/user">Iniciar sesión></ion-button>
+          <ion-button (click)="onLogin()">Iniciar sesión></ion-button>
         </td>
       </tr>
 
       <tr>
         <td>
           <ion-icon name="arrow-forward-circle-outline"></ion-icon>
-          <ion-label>Registrate</ion-label>
+          <ion-label [routerLink]="this.ruta">Registrate</ion-label>
         </td>
       </tr>
 

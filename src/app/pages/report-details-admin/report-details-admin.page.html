@@ -27,7 +27,7 @@
 <ion-content [fullscreen]="true">
 
   <div class="content-description">
-    <ion-label class="title-blue">ID: #56GFD54F5</ion-label>
+    <ion-label class="title-blue">ID: #RP{{report?.id}}</ion-label>
   </div>
 
   <ion-card class="card-content">
@@ -37,11 +37,11 @@
     <div class="card-content-note">
       <div class="logo-content">
         <ion-thumbnail>
-          <ion-img src="assets/Logo.png"></ion-img>
+          <ion-img [src]="'data:'+ report?.denunciado?.fotos?.tipoFormato + ';base64,' + report?.denunciado?.fotos?.foto"></ion-img>
         </ion-thumbnail>
       </div>
       <div class="data-content">
-        <ion-label>Superintendencia Nacional de Aduanas y de Administración Tributaria</ion-label>
+        <ion-label>{{report?.denunciado?.nombres + " " + report?.denunciado?.apellidos}}</ion-label>
       </div>
     </div>
   </ion-card>
@@ -51,7 +51,7 @@
     <div class="content-lb-data">
 
       <ion-label class="lb-primary">Numero de precedentes:</ion-label>
-      <ion-label class="lb-secondary">2</ion-label>
+      <ion-label class="lb-secondary">{{ numReport?.numReports }}</ion-label>
     </div>
 
   </div>
@@ -65,38 +65,38 @@
     <div class="content-lb-data">
 
       <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
-      <ion-label class="lb-secondary-blue">2</ion-label>
+      <ion-label class="lb-secondary-blue">{{ report?.createdAt | date: 'dd-MM.yyyy - HH:mm' }}</ion-label>
     </div>
 
     <div class="content-lb-data">
 
-      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
-      <ion-label class="lb-secondary-blue">2</ion-label>
+      <ion-label class="lb-primary-blue">Reportado por:</ion-label>
+      <ion-label class="lb-secondary-blue">{{ report?.denunciante?.nombres + " " + report?.denunciante?.apellidos}}</ion-label>
     </div>
 
     <div class="content-lb-data">
 
-      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
-      <ion-label class="lb-secondary-blue">2</ion-label>
+      <ion-label class="lb-primary-blue">Tipo:</ion-label>
+      <ion-label class="lb-secondary-blue">{{ report?.tipo }}</ion-label>
     </div>
 
     <div class="content-lb-data">
 
-      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
-      <ion-label class="lb-secondary-blue">2</ion-label>
+      <ion-label class="lb-primary-blue">Indexado:</ion-label>
+      <ion-label class="lb-secondary-blue">{{report?.tipo === 'usuario' ? 'Vacío' : report?.servicio?.nombre}}</ion-label>
     </div>
 
     <div class="content-lb-data-special">
 
-      <ion-label class="lb-primary-blue">Fecha y Hora:</ion-label>
-      <ion-label class="lb-secondary-blue">El motivo por el cual estas reportando el servicio o persona y jodes a los admins por trivialidades sin sentido.</ion-label>
+      <ion-label class="lb-primary-blue">Nota:</ion-label>
+      <ion-label class="lb-secondary-blue">{{report?.motivo}}</ion-label>
     </div>
 
   </div>
 
   <div class="buttons-container">
-    <ion-button class="btn-green">Resuelto</ion-button>
-    <ion-button class="btn-red">Anunciar</ion-button>
+    <ion-button class="btn-green" (click)="btnResolver()">Resuelto</ion-button>
+    <ion-button class="btn-red" (click)="btnAnunciar()">Anunciar</ion-button>
   </div>
 
 </ion-content>

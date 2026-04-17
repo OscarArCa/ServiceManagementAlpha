@@ -41,6 +41,13 @@ ion-thumbnail{
   height: 60px;
 }
 
+ion-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 20px;
+}
+
 .content-secondary{
   display: flex;
   flex-direction: column;

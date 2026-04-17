@@ -15,7 +15,7 @@
 
         <td class="Icon">
           <ion-buttons slot="start">
-            <app-filter-service></app-filter-service>
+            <app-filter-service [typeFilter]="'usuarios'"></app-filter-service>
           </ion-buttons>
         </td>
 
@@ -25,27 +25,97 @@
 </ion-header>
 
 <ion-content [fullscreen]="true">
+
+  <ion-segment [(ngModel)]="typeReques" (ionChange)="cargarDatos()">
+
+    <ion-segment-button value="amigos" >
+      <ion-label>Amigos</ion-label>
+    </ion-segment-button>
+
+    <ion-segment-button value="solicitudes">
+      <ion-label>Solicitudes</ion-label>
+    </ion-segment-button>
+
+  </ion-segment>
+
   <ion-buttons>
-    <app-search></app-search>
+    <app-search
+      (Search)="handleSearch($event)"
+    pholder="amigos"></app-search>
+
+    <ion-button class="btn-chat" expand="block" (click)="setAddModal(true)">add</ion-button>
+
+    <ion-modal [isOpen]="isAddModalOpen" (didDismiss)="setAddModal(false)">
+      <ng-template>
+        <ion-header>
+          <ion-toolbar>
+            <ion-title>Solicitar amistad</ion-title>
+            <ion-buttons slot="end">
+              <ion-button (click)="setAddModal(false)">Close</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+        </ion-header>
+
+        <ion-content class="ion-padding">
+          <div class="content-modal">
+            <ion-input [(ngModel)]="numDNI" type="number" placeholder="Ingresar DNI del usuario"></ion-input>
+
+            <ion-button class="btnAgregar" (click)="btnAgregarAmigo()">Enviar</ion-button>
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+
   </ion-buttons>
 
-  <ion-card *ngFor="let _ of [].constructor(5); let i = index">
-    <div class="content-primary">
-      <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
-      </ion-thumbnail>
-    </div>
+  <ng-container *ngIf="typeReques === 'amigos'">
 
-    <div class="content-secondary">
-      <ion-label class="lb-name">Jose Mariano del Rosario Armenes</ion-label>
-      <ion-label class="lb-email">Email@gmail.com</ion-label>
-      <ion-label class="lb-email">+51 984942364</ion-label>
-    </div>
+    <ion-card *ngFor="let f of friends" (click)="btnAcction(f?.id)">
+      <div class="content-primary">
+        <ion-thumbnail>
+          <ion-img [src]="'data:'+ f?.fotos?.tipoFormato + ';base64,' + f?.fotos?.foto"></ion-img>
+        </ion-thumbnail>
+      </div>
 
-    <div class="btn-container">
-      <ion-button class="btn-chat" (click)="btnAcction()">
-        <ion-icon name="send-outline"></ion-icon>
-      </ion-button>
-    </div>
-  </ion-card>
+      <div class="content-secondary">
+        <ion-label class="lb-name">{{ f?.nombres + " " + f?.apellidos}}</ion-label>
+        <ion-label class="lb-email">{{ f?.email }}</ion-label>
+        <ion-label class="lb-email">{{ "+51 "+f?.celular }}</ion-label>
+      </div>
+    </ion-card>
+
+  </ng-container>
+
+  <ng-container *ngIf="typeReques === 'solicitudes'">
+
+    <ion-card class="crd-solicitudes" *ngFor="let fr of fRequest">
+
+
+      <div class="data-content">
+
+        <div class="content-img">
+          <ion-thumbnail class="thumb-img">
+            <ion-img class="img-raiz" [src]="'data:'+ fr?.fotos?.tipoFormato + ';base64,' + fr?.fotos?.foto"></ion-img>
+          </ion-thumbnail>
+        </div>
+
+        <div class="content-secondary">
+          <ion-label class="lb-data-name">{{ fr?.nombres + " " + fr?.apellidos}}</ion-label>
+          <ion-label class="lb-data-email">Email: {{ fr?.email }}</ion-label>
+          <ion-label class="lb-data-phone">Celular: {{ "+51 "+fr?.celular }}</ion-label>
+          <ion-label class="lb-data-dni">DNI: {{fr?.dni}}</ion-label>
+          <ion-label class="lb-data-reports">Reportes: {{ fr?.numReportes }}</ion-label>
+        </div>
+
+      </div>
+
+      <div class="btn-content">
+        <ion-button (click)="btnAceptar(fr?.friendId)">Aceptar</ion-button>
+        <ion-button (click)="btnDenegar(fr?.friendId)">Denegar</ion-button>
+      </div>
+
+    </ion-card>
+
+  </ng-container>
+
 </ion-content>

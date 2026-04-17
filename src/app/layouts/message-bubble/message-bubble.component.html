@@ -1,10 +1,9 @@
-<div class="bubble">
-
+<div class="bubble" [ngClass]="{'mine': isMine}">
   <div class="text">
-    message message message message message message messagemessage message message message messagemessage message message message message message message
+    {{ mensaje }}
   </div>
 
   <div class="time">
-    13:01 - 24/01/2026
+    {{ fecha }}
   </div>
 </div>

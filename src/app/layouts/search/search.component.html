@@ -1,10 +1,11 @@
 <div class="search-card">
   <ion-input
-    placeholder="Buscar usuarios"
+    [(ngModel)]="name"
+    [placeholder]="'Buscar ' + pholder"
     class="search-input"
   ></ion-input>
 
-  <ion-button class="search-button">
+  <ion-button class="search-button" (click)="btnSearch()">
     <ion-icon name="search-outline"></ion-icon>
   </ion-button>
 </div>

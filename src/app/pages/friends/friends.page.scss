@@ -11,6 +11,10 @@ ion-content{
   align-items: center;
 }
 
+ion-buttons{
+  padding: 5px;
+}
+
 app-search{
   width: 100%;
 }
@@ -41,6 +45,13 @@ ion-thumbnail{
   height: 60px;
 }
 
+ion-img{
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
 .content-secondary{
   display: flex;
   flex-direction: column;
@@ -66,11 +77,15 @@ ion-thumbnail{
 }
 
 ion-button.btn-chat{
-  --background: rgba(0,0,0,0);
-  color: #616e7e;
-  width: 40px;
-  height: 40px;
+  --background: #4CAF50;
+  width: 48px;
+  height: 48px;
   --padding-bottom: 0;
+  color: #fff;
+}
+
+ion-button.btn-chat::part(native){
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
 }
 
 ion-button::part(native) {
@@ -89,4 +104,166 @@ ion-button::part(native) {
 ion-icon{
   width: 25px;
   height: 25px;
+}
+
+ion-segment{
+  -webkit-border-bottom-left-radius: 10px;
+  -webkit-border-bottom-right-radius: 10px;
+  background: white;
+  margin-bottom: 10px;
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+ion-segment-button{
+  color: #616e7e;
+}
+
+ion-segment-button.segment-button-checked {
+  background: rgba(2, 62, 138, 0.90);
+  color: white;
+}
+
+.data-content{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.crd-solicitudes{
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.content-img{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 110px;
+  height: 110px;
+  margin-right: 10px;
+}
+
+.thumb-img{
+  width: 96%;
+  height: 96%;
+  border-radius: 20px;
+}
+
+.img-raiz{
+  border-radius: 20px;
+}
+
+.lb-data-name{
+  width: 100%;
+  padding: 3px;
+  font-size: 15px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 5px;
+  background: #023E8A;
+  border-radius: 10px;
+}
+
+.lb-data-email{
+  width: 100%;
+  padding: 3px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 5px;
+  background: #616e7e;
+  border-radius: 10px;
+}
+
+.lb-data-phone{
+  width: 100%;
+  padding: 3px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 5px;
+  background: #616e7e;
+  border-radius: 10px;
+}
+
+.lb-data-dni{
+  width: 100%;
+  padding: 3px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 5px;
+  background: #616e7e;
+  border-radius: 10px;
+}
+
+.lb-data-reports{
+  width: 100%;
+  padding: 3px;
+  font-size: 14px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 5px;
+  background: #E03213;
+  border-radius: 10px;
+}
+
+ion-modal {
+  --width: 80%;
+  --height: 25%;
+  --border-radius: 16px;
+  --box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+ion-modal::part(backdrop) {
+  background: rgba(209, 213, 219);
+  opacity: 1;
+}
+
+ion-modal ion-toolbar {
+  --background: #023E8A;
+  --color: white;
+}
+
+ion-input{
+  width: 100%;
+  height: 54px;
+  background: rgba(2, 62, 138, 0.20);
+  font-weight: bold;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.5);
+  padding-left: 5px;
+  padding-right: 5px;
+}
+
+ion-input[value]{
+  font-size: 18px;
+}
+
+.ion-padding{
+  width: 100%;
+  padding: 5px;
+}
+.content-modal{
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.btnAgregar{
+  width: 40%;
+  color: white;
+}
+
+ion-button.btnAgregar::part(native){
+  background: #4CAF50;
+  font-size: 14px;
 }

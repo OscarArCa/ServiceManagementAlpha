@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import {IonButton, IonContent, IonIcon, IonItem, IonList, IonPopover} from "@ionic/angular/standalone";
+import {IonButton, IonContent, IonIcon, IonItem, IonLabel, IonList, IonPopover} from "@ionic/angular/standalone";
 import {addIcons} from "ionicons";
 import {notificationsOutline
 } from 'ionicons/icons';
@@ -15,7 +15,8 @@ import {notificationsOutline
     IonContent,
     IonPopover,
     IonButton,
-    IonIcon
+    IonIcon,
+    IonLabel
   ]
 })
 export class NotificationsComponent {

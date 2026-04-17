@@ -15,7 +15,7 @@
 
         <td class="Icon">
           <ion-buttons slot="start">
-            <app-filter-service></app-filter-service>
+            <app-filter-service [typeFilter]="'usuarios'"></app-filter-service>
           </ion-buttons>
         </td>
 
@@ -26,26 +26,28 @@
 
 <ion-content [fullscreen]="true">
   <ion-buttons>
-    <app-search></app-search>
+    <app-search
+      (Search)="handleSearch($event)"
+    pholder="usuarios"></app-search>
   </ion-buttons>
 
-  <ion-card *ngFor="let _ of [].constructor(5); let i = index">
+  <ion-card *ngFor="let user of users">
     <div class="content-primary">
       <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+        <ion-img [src]="'data:'+ user?.fotos?.tipoFormato + ';base64,' + user?.fotos?.foto"></ion-img>
       </ion-thumbnail>
     </div>
 
     <div class="content-secondary">
-      <ion-label class="lb-name">Jose Mariano del Rosario Armenes</ion-label>
-      <ion-label class="lb-email">Email@gmail.com</ion-label>
+      <ion-label class="lb-name">{{ user?.nombres + " " + user?.apellidos}}</ion-label>
+      <ion-label class="lb-email">{{ user?.email }}</ion-label>
       <div class="content-status">
-        <ion-label class="lb-status">Super-administrador</ion-label>
+        <ion-label class="lb-status">{{ user?.roles }}</ion-label>
       </div>
     </div>
 
     <div class="btn-container">
-      <ion-button class="btn-chat" (click)="btnAcction()">
+      <ion-button class="btn-chat" (click)="btnAcction(user.id)">
         <ion-icon name="send-outline"></ion-icon>
       </ion-button>
     </div>

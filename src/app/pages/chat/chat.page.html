@@ -10,7 +10,7 @@
         </td>
 
         <td>
-          <ion-title>Details Service</ion-title>
+          <ion-title>Chat</ion-title>
         </td>
 
         <td class="Icon">
@@ -26,11 +26,11 @@
   <ion-card class="card-header">
     <div class="logo-content" (click)="btnGoDetails()">
       <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+        <ion-img [src]="'data:'+ friends?.fotos?.tipoFormato + ';base64,' + friends?.fotos?.foto"></ion-img>
       </ion-thumbnail>
     </div>
     <div class="data-content">
-      <ion-label>Jose Mariano del Rosario Armenes</ion-label>
+      <ion-label>{{friends?.nombres + " " + friends?.apellidos}}</ion-label>
     </div>
   </ion-card>
 
@@ -38,8 +38,17 @@
 
 <ion-content [fullscreen]="true">
 
-  <app-message-list></app-message-list>
-
-  <app-chat-footer></app-chat-footer>
-
+  <div class="messages-wrapper">
+    <app-message-bubble *ngFor="let msg of messages"
+                        [mensaje]="msg?.mensaje"
+                        [fecha]="msg?.createdAt | date: 'HH:mm - dd-MM-yyyy'"
+                        [isMine]="msg?.emisor?.id === Number(id)"
+    >
+    </app-message-bubble>
+  </div>
 </ion-content>
+
+<app-chat-footer
+  [emisor]="Number(id)"
+  [receptor]="Number(fId)">
+</app-chat-footer>

@@ -22,6 +22,18 @@
       </tr>
     </table>
   </ion-toolbar>
+
+  <ion-card class="card-header">
+    <div class="logo-content">
+      <ion-thumbnail class="tmheader">
+        <ion-img [src]="'data:'+ service?.logo?.tipoFormato + ';base64,' + service?.logo?.logo"></ion-img>
+      </ion-thumbnail>
+    </div>
+    <div class="data-content">
+      <ion-label>{{service?.nombre}}</ion-label>
+    </div>
+  </ion-card>
+
 </ion-header>
 
 <ion-content [fullscreen]="true">
@@ -31,68 +43,74 @@
     </div>
     <div class="card-content-note">
       <p>
-        Pagos de la SUNAT por importación de
-        productos para la tienda ImportacionesGood.
-        (o.o)//  IMPORTANTE!!!
-        Este es un servicio privado, favor de no invitar a desconocidos.
-        En caso de problemas o consulta avisanos al privado.
+        {{service?.descripcion}}
       </p>
     </div>
   </ion-card>
 
   <div class="buttons-container">
-    <ion-button class="btn-actions">Reportar</ion-button>
-    <ion-button class="btn-actions">Salir</ion-button>
+    <ng-container *ngIf="isOwner">
+      <ion-button class="btn-actions" (click)="btnSuspender()">Suspender</ion-button>
+    </ng-container>
+
+    <ng-container *ngIf="!isOwner && op==='service'">
+      <ion-button class="btn-actions" (click)="btnReport()">Reportar</ion-button>
+      <ion-button class="btn-actions" (click)="btnDisaffiliate()">Salir</ion-button>
+    </ng-container>
+
+    <ng-container *ngIf="!isOwner && op==='affiliate'">
+      <ion-button class="btn-actions-green" (click)="btnAffiliate()">Afiliar</ion-button>
+    </ng-container>
   </div>
 
   <div class="content-description">
 
-    <ion-label class="lb-owner-name">Creador: Juan Pancho Villa de Salazar</ion-label>
+    <ion-label class="lb-owner-name">Creador: {{ service?.usuario?.nombres + " " + service?.usuario?.apellidos }}</ion-label>
 
     <div class="content-lb-data">
 
       <ion-label class="lb-primary">Naturaleza de pago:</ion-label>
-      <ion-label class="lb-secondary">variable</ion-label>
+      <ion-label class="lb-secondary">{{ service?.naturalezaPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Repartición:</ion-label>
-      <ion-label class="lb-secondary">Equitativa</ion-label>
+      <ion-label class="lb-secondary">{{ service?.reparticionPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Modalidad de pago:</ion-label>
-      <ion-label class="lb-secondary">Periódico</ion-label>
+      <ion-label class="lb-secondary">{{service?.modalidadPago}}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Detalle de pago:</ion-label>
-      <ion-label class="lb-secondary">15 dias</ion-label>
+      <ion-label class="lb-secondary">{{service?.periodoPago}}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Afiliados:</ion-label>
-      <ion-label class="lb-secondary">5</ion-label>
+      <ion-label class="lb-secondary">{{NumAfiliados?.totalAfiliate}}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Monto:</ion-label>
-      <ion-label class="lb-secondary">S/. 25.000.13</ion-label>
+      <ion-label class="lb-secondary">S/. {{ service?.costoServicio }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Visibilidad:</ion-label>
-      <ion-label class="lb-secondary">Privado</ion-label>
+      <ion-label class="lb-secondary">{{ service?.visibilidad }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Reportes:</ion-label>
-      <ion-label class="lb-secondary">1</ion-label>
+      <ion-label class="lb-secondary">{{NumReportes?.totalReports}}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Fecha de creación:</ion-label>
-      <ion-label class="lb-secondary">03/01/2026</ion-label>
+      <ion-label class="lb-secondary">{{ service?.createdAt | date: 'dd/MM/yyyy' }}</ion-label>
     </div>
 
   </div>
@@ -101,16 +119,80 @@
     <ion-label class="title-green">Afiliados</ion-label>
   </div>
 
-  <ion-card *ngFor="let _ of [].constructor(5); let i = index" class="card-contend-affiliates">
+  <ion-card *ngFor="let aff of afiliados" class="card-contend-affiliates">
     <div class="content-primary">
       <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+        <ion-img [src]="'data:' + aff?.fotos?.tipoFormato + '; base64,' + aff?.fotos?.foto"></ion-img>
       </ion-thumbnail>
     </div>
 
     <div class="content-secondary">
-      <ion-label class="lb-name">Jose Mariano del Rosario Armenes</ion-label>
-      <ion-label class="lb-email">Email@gmail.com</ion-label>
+      <ion-label class="lb-name">{{aff?.nombres + " " +  aff?.apellidos}}</ion-label>
+      <ion-label class="lb-email">{{ aff?.email }}</ion-label>
     </div>
   </ion-card>
+
+  <div class="content-description">
+    <ng-container *ngIf="op !== 'affiliate'">
+      <ion-button class="btn-actions-green" expand="block" (click)="setOpen(true)" [disabled]="buttonBool">Pagar</ion-button>
+    </ng-container>
+
+    <ion-modal [isOpen]="isModalOpen">
+      <ng-template>
+        <ion-content>
+          <ion-toolbar>
+            <ion-title>Pagar Servicio</ion-title>
+            <ion-buttons slot="end">
+              <ion-button color="light" (click)="setOpen(false)">Close</ion-button>
+            </ion-buttons>
+          </ion-toolbar>
+
+          <div class="content-modal">
+            <ion-select [(ngModel)]="pagar.tipoTarjeta" label="Seleciona tipo de tarjeta">
+              <ion-select-option>Credito</ion-select-option>
+              <ion-select-option>Debito</ion-select-option>
+            </ion-select>
+
+            <ion-select [(ngModel)]="pagar.banco" label="Seleciona Banco">
+              <ion-select-option>BCP</ion-select-option>
+              <ion-select-option>BBVA</ion-select-option>
+              <ion-select-option>Interbanck</ion-select-option>
+            </ion-select>
+
+            <ion-input [(ngModel)]="pagar.numTarjeta" type="number" placeholder="   Ingresar numero de tarjeta"></ion-input>
+
+            <div class="content-lb-data-modal">
+              <ion-label class="lb-primary">Receptor de pago:</ion-label>
+              <ion-label class="lb-secondary">{{ service?.usuario?.id === MyId ? service?.nombre : service?.usuario?.nombres + " " + service?.usuario?.apellidos }}</ion-label>
+            </div>
+
+            <div class="content-lb-data-modal">
+              <ion-label class="lb-primary">Servicio:</ion-label>
+              <ion-label class="lb-secondary">{{ service?.nombre}}</ion-label>
+            </div>
+
+            <div class="content-lb-data-modal">
+              <ion-label class="lb-primary">Comisión:</ion-label>
+              <ion-label class="lb-secondary">S/.0.00</ion-label>
+            </div>
+
+            <div class="content-lb-data-modal">
+              <ion-label class="lb-primary">Monto a pagar:</ion-label>
+              <ion-label class="lb-secondary">
+                {{ service?.usuario?.id === MyId
+                ? (Number(service?.costoServicio || 0) | number:'1.2-2')
+                : (service?.reparticionPago === 'equitativa'
+                    ? (Number(service?.costoServicio || 0) / (Number(NumAfiliados?.totalAfiliate || 0) + 1) | number:'1.2-2')
+                    : ((Number(service?.costoServicio || 0) / 100) * Number(service?.porcentaje || 0) | number:'1.2-2')
+                )}}
+              </ion-label>
+            </div>
+
+            <ion-button class="btn-green" (click)="btnPagoRealizado()">Confirmar</ion-button>
+
+          </div>
+        </ion-content>
+      </ng-template>
+    </ion-modal>
+  </div>
 </ion-content>

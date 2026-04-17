@@ -3,11 +3,9 @@ ion-toolbar {
 }
 
 ion-content {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
   width: 100%;
+  height: 100%;
+
 }
 
 .container-avatar{
@@ -27,20 +25,70 @@ ion-thumbnail {
   border-radius: 50%;
   margin-bottom: 5px;
   background: #616e7e;
+  box-shadow: 10px 10px 10px #616e7e;
+}
+
+ion-img{
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 .label-header-one{
   margin: 10px;
   font-weight: bold;
   color: black;
+  font-size: 18px;
 }
 
 .label-header-two{
   margin: 10px;
   font-weight: bold;
   color: #023E8A;
+  font-size: 16px;
+
+}
+
+.rLink{
+  display: flex;
+  flex-direction: row;
+  justify-content: start;
+  align-items: center;
+  height: 40px;
 }
 
 ion-icon{
   color: black;
+  height: 30px;
+  width: 30px;
+  margin-right: 10px;
+}
+
+/* Aseguramos que el contenedor ocupe el alto disponible */
+.ContentPrimary {
+  background: white;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* La primera lista se estira (flex-grow: 1) */
+ion-list.l-one {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* El menu-toggle debe permitir que sus hijos se estiren */
+ion-menu-toggle {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+/* La lista secundaria se empuja al fondo */
+.contentSecondary {
+  margin-top: auto;
+  height: auto !important; /* Quitamos el height 100% que tenías para que no ocupe todo */
 }

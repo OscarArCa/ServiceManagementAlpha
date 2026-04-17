@@ -25,12 +25,12 @@
 
   <ion-card class="card-header">
     <div class="logo-content">
-      <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+      <ion-thumbnail class="tmheader">
+        <ion-img [src]="'data:'+ service?.logo?.tipoFormato + ';base64,' + service?.logo?.logo"></ion-img>
       </ion-thumbnail>
     </div>
     <div class="data-content">
-      <ion-label>Superintendencia Nacional de Aduanas y de Administración Tributaria</ion-label>
+      <ion-label>{{service?.nombre}}</ion-label>
     </div>
   </ion-card>
 </ion-header>
@@ -43,67 +43,63 @@
     </div>
     <div class="card-content-note">
       <p>
-        Pagos de la SUNAT por importación de
-        productos para la tienda ImportacionesGood.
-        (o.o)//  IMPORTANTE!!!
-        Este es un servicio privado, favor de no invitar a desconocidos.
-        En caso de problemas o consulta avisanos al privado.
+        {{service?.descripcion}}
       </p>
     </div>
   </ion-card>
 
   <div class="buttons-container">
-    <ion-button class="btn-actions">Suspender</ion-button>
+    <ion-button class="btn-actions" (click)="btnSuspender()">Suspender</ion-button>
   </div>
 
   <div class="content-description">
 
-    <ion-label class="lb-owner-name">Creador: Juan Pancho Villa de Salazar</ion-label>
+    <ion-label class="lb-owner-name">Creador: {{service?.usuario?.nombres + " " + service?.usuario?.apellidos}}</ion-label>
 
     <div class="content-lb-data">
 
       <ion-label class="lb-primary">Naturaleza de pago:</ion-label>
-      <ion-label class="lb-secondary">variable</ion-label>
+      <ion-label class="lb-secondary">{{ service?.naturalezaPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Repartición:</ion-label>
-      <ion-label class="lb-secondary">Equitativa</ion-label>
+      <ion-label class="lb-secondary">{{ service?.reparticionPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Modalidad de pago:</ion-label>
-      <ion-label class="lb-secondary">Periódico</ion-label>
+      <ion-label class="lb-secondary">{{ service?.modalidadPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Detalle de pago:</ion-label>
-      <ion-label class="lb-secondary">15 dias</ion-label>
+      <ion-label class="lb-secondary">{{service?.periodoPago}}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Afiliados:</ion-label>
-      <ion-label class="lb-secondary">5</ion-label>
+      <ion-label class="lb-secondary">{{ NumAffiliate?.totalAfiliate }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Monto:</ion-label>
-      <ion-label class="lb-secondary">S/. 25.000.13</ion-label>
+      <ion-label class="lb-secondary">S/.{{service?.costoServicio }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Visibilidad:</ion-label>
-      <ion-label class="lb-secondary">Privado</ion-label>
+      <ion-label class="lb-secondary">{{ service?.visibilidad }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Reportes:</ion-label>
-      <ion-label class="lb-secondary">1</ion-label>
+      <ion-label class="lb-secondary">{{ NumReport?.totalReports }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Fecha de creación:</ion-label>
-      <ion-label class="lb-secondary">03/01/2026</ion-label>
+      <ion-label class="lb-secondary">{{ service?.createdAt | date: 'dd/MM/yyyy' }}</ion-label>
     </div>
 
   </div>
@@ -112,16 +108,16 @@
     <ion-label class="title-green">Afiliados</ion-label>
   </div>
 
-  <ion-card *ngFor="let _ of [].constructor(5); let i = index" class="card-contend-affiliates">
+  <ion-card *ngFor="let srv of affiliate" class="card-contend-affiliates">
     <div class="content-primary">
       <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+        <ion-img [src]="'data:'+srv?.fotos?.tipoFormato + ';base64,' + srv?.fotos?.foto"></ion-img>
       </ion-thumbnail>
     </div>
 
     <div class="content-secondary">
-      <ion-label class="lb-name">Jose Mariano del Rosario Armenes</ion-label>
-      <ion-label class="lb-email">Email@gmail.com</ion-label>
+      <ion-label class="lb-name">{{ srv?.nombres + " " + srv?.apellidos }}</ion-label>
+      <ion-label class="lb-email">{{srv?.email}}</ion-label>
     </div>
   </ion-card>
 

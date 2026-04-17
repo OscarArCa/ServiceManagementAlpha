@@ -15,7 +15,7 @@
 
         <td class="Icon">
           <ion-buttons>
-            <app-filter-service></app-filter-service>
+            <app-filter-service [typeFilter]="'historial'"></app-filter-service>
           </ion-buttons>
         </td>
 
@@ -27,22 +27,24 @@
 <ion-content [fullscreen]="true">
 
   <ion-buttons>
-    <app-search></app-search>
+    <app-search
+      (Search)="handleSearch($event)"
+    pholder="vouchers"></app-search>
   </ion-buttons>
 
-  <ion-card *ngFor="let _ of [].constructor(5); let i = index" (click)="clickCard()">
+  <ion-card *ngFor="let voucher of vouchers"  (click)="clickCard(voucher.id)">
     <div class="content-primary">
       <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+        <ion-img [src]="'data:'+ voucher?.service?.logo?.tipoFormato + ';base64,' + voucher?.service?.logo?.logo"></ion-img>
       </ion-thumbnail>
     </div>
 
     <div class="content-secondary">
-      <ion-label class="lb-service-name">Nombre del servicio pagado</ion-label>
-      <ion-label class="lb-name-user">Jose Mariano del Rosario Armenes</ion-label>
+      <ion-label class="lb-service-name">{{voucher?.service?.nombre}}</ion-label>
+      <ion-label class="lb-name-user">{{ voucher?.usuario?.nombres + " " + voucher?.usuario?.apellidos }}</ion-label>
       <div class="content-lb">
-        <ion-label class="lb-price">S/. 250.25</ion-label>
-        <ion-label class="lb-date">12:38  -  22/01/2026</ion-label>
+        <ion-label class="lb-price">S/. {{voucher?.monto}}</ion-label>
+        <ion-label class="lb-date">{{voucher?.createdAt | date: 'HH:mm'}}  -  {{voucher?.createdAt | date: 'dd/MM/yyyy'}}</ion-label>
       </div>
     </div>
   </ion-card>

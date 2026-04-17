@@ -2,9 +2,41 @@
    <ion-icon name="options-outline"></ion-icon>
  </ion-button>
 
- <ion-modal trigger="open-modal" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
-   <ng-template>
-     <div class="block">Block of Content</div>
-   </ng-template>
- </ion-modal>
+ <ng-container *ngIf="typeFilter==='servicios'">
+   <ion-modal trigger="open-modal" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+     <ng-template>
+       <div class="block">
+         <div class="header">
+           <ion-label class="lb-Title">Filtro avanzado</ion-label>
+         </div>
+         <ion-label style="color: #E03213">*No funcional hasta próximas actualizaciones</ion-label>
+       </div>
+     </ng-template>
+   </ion-modal>
+ </ng-container>
 
+ <ng-container *ngIf="typeFilter==='usuarios'">
+   <ion-modal trigger="open-modal" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+     <ng-template>
+       <div class="block">
+         <div class="header">
+           <ion-label class="lb-Title">Filtro avanzado</ion-label>
+         </div>
+         <ion-label style="color: #E03213">*No funcional hasta próximas actualizaciones</ion-label>
+       </div>
+     </ng-template>
+   </ion-modal>
+ </ng-container>
+
+ <ng-container *ngIf="typeFilter==='historial'">
+   <ion-modal trigger="open-modal" [initialBreakpoint]="1" [breakpoints]="[0, 1]">
+     <ng-template>
+       <div class="block">
+         <div class="header">
+           <ion-label class="lb-Title">Filtro avanzado</ion-label>
+         </div>
+         <ion-label style="color: #E03213">*No funcional hasta próximas actualizaciones</ion-label>
+       </div>
+     </ng-template>
+   </ion-modal>
+ </ng-container>

@@ -26,11 +26,11 @@
   <ion-card class="card-header">
     <div class="logo-content">
       <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+        <ion-img [src]="'data:'+ usuarioData?.fotos?.tipoFormato + ';base64,' + usuarioData?.fotos?.foto"></ion-img>
       </ion-thumbnail>
     </div>
     <div class="data-content">
-      <ion-label>Jose Mariano del Rosario Armenes</ion-label>
+      <ion-label>{{usuarioData?.nombres + " " + usuarioData?.apellidos}}</ion-label>
     </div>
   </ion-card>
 </ion-header>
@@ -38,8 +38,8 @@
 <ion-content [fullscreen]="true">
 
   <div class="buttons-container">
-    <ion-button class="btn-red">Suspender</ion-button>
-    <ion-button class="btn-green">Suspender</ion-button>
+    <ion-button class="btn-red" (click)="btnSuspender()">Suspender</ion-button>
+    <ion-button class="btn-green" (click)="btnHabilitar()">Habilitar</ion-button>
   </div>
 
   <div class="content-title">
@@ -50,32 +50,34 @@
 
     <div class="primary-column">
 
-      <ion-textarea labelPlacement="floating" value="+51 943363296" [readonly]="true" label="Celular">
+      <ion-textarea labelPlacement="floating" [value]="usuarioData?.celular" [readonly]="true" label="Celular">
       </ion-textarea>
 
-      <ion-textarea labelPlacement="floating" value="24 años" [readonly]="true" label="Edad">
+      <ion-textarea labelPlacement="floating" [value]="usuarioData?.fechaNacimiento" [readonly]="true" label="Fecha de nacimiento">
       </ion-textarea>
 
-      <ion-textarea labelPlacement="floating" value="Campoy, a una cuadra de Totus, Calle 6" [readonly]="true" label="Dirección">
+      <ion-textarea labelPlacement="floating" [value]="usuarioData?.ubicacion?.direccion" [readonly]="true" label="Dirección">
       </ion-textarea>
 
-      <ion-textarea labelPlacement="floating" value="Lima / Lima / San Juan de Lurigancho" [readonly]="true" label="Ubigeo">
+      <ion-textarea labelPlacement="floating" [value]="usuarioData?.ubicacion?.distrito?.provincia?.region?.nombre + ' / '+
+        usuarioData?.ubicacion?.distrito?.provincia?.nombre + ' / '+
+        usuarioData?.ubicacion?.distrito?.nombre" [readonly]="true" label="Ubigeo">
       </ion-textarea>
 
     </div>
 
     <div class="secondary-column">
 
-      <ion-textarea labelPlacement="floating" value="76510989" [readonly]="true" label="DNI">
+      <ion-textarea labelPlacement="floating" [value]="usuarioData?.dni" [readonly]="true" label="DNI">
       </ion-textarea>
 
-      <ion-textarea labelPlacement="floating" value="O.Arias76510989@gmail.com" [readonly]="true" label="Email">
+      <ion-textarea labelPlacement="floating" [value]="usuarioData?.email" [readonly]="true" label="Email">
       </ion-textarea>
 
-      <ion-textarea labelPlacement="floating" value="Perú" [readonly]="true" label="País">
+      <ion-textarea labelPlacement="floating" [value]="usuarioData?.ubicacion?.distrito?.provincia?.region?.pais?.nombre" [readonly]="true" label="País">
       </ion-textarea>
 
-      <ion-textarea labelPlacement="floating" value="Si-Soy-Chingón-Y-Me-La-Pelas" [readonly]="true" label="Contraseña">
+      <ion-textarea labelPlacement="floating" [value]="usuarioData?.password" [readonly]="true" label="Contraseña">
       </ion-textarea>
 
     </div>
@@ -88,16 +90,16 @@
 
   <ion-grid>
     <ion-row>
-      <ion-col size="6" *ngFor="let _ of [].constructor(2); let i = index">
+      <ion-col size="6" *ngFor="let sh of srvAff">
         <ion-card class="card-content">
           <div class="card-content-header-one">
-            <ion-label>Servicios Integrales del Hogar (titulo largo)</ion-label>
+            <ion-label>{{sh?.Servicio?.nombre}}</ion-label>
           </div>
           <div class="card-content-owner">
-            <ion-label class="card-subtitle">Creador: </ion-label><ion-label class="owner-text">Jose Mariano del Rosario Armenes XDXDXDX</ion-label>
+            <ion-label class="card-subtitle">Creador: </ion-label><ion-label class="owner-text">{{sh?.Servicio?.usuario?.nombres + " " + sh?.Servicio?.usuario?.apellidos}}</ion-label>
           </div>
           <div class="card-content-mounth">
-            <ion-label class="card-subtitle">Monto: </ion-label><ion-label class="mouth-text">S/. 25,000.13</ion-label>
+            <ion-label class="card-subtitle">Monto: </ion-label><ion-label class="mouth-text">S/. {{sh?.Servicio?.costoServicio}}</ion-label>
           </div>
         </ion-card>
       </ion-col>
@@ -110,16 +112,16 @@
 
   <ion-grid>
     <ion-row>
-      <ion-col size="6" *ngFor="let _ of [].constructor(3); let i = index">
+      <ion-col size="6" *ngFor="let srv of serviceData">
         <ion-card class="card-content">
           <div class="card-content-header-two">
-            <ion-label>Superintendencia Nacional de Aduanas y de Administración Tributaria</ion-label>
+            <ion-label>{{srv?.nombreServicio}}</ion-label>
           </div>
           <div class="card-content-mounth">
-            <ion-label class="card-subtitle">Monto: </ion-label><ion-label class="mouth-text">S/. 25,000.13</ion-label>
+            <ion-label class="card-subtitle">Monto: </ion-label><ion-label class="mouth-text">S/. {{ srv?.costoServicio }}</ion-label>
           </div>
           <div class="card-content-mounth">
-            <ion-label class="card-subtitle">#Afiliados: </ion-label><ion-label class="owner-text">3</ion-label>
+            <ion-label class="card-subtitle">#Afiliados: </ion-label><ion-label class="owner-text">{{ srv?.numAfiliados }}</ion-label>
           </div>
         </ion-card>
       </ion-col>

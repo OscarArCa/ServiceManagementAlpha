@@ -35,12 +35,12 @@
 
     <ion-card class="card-row-one">
       <ion-label class="label-space">Total</ion-label>
-      <ion-label class="label-space">25</ion-label>
+      <ion-label class="label-space">{{ dash?.numUsers }}</ion-label>
     </ion-card>
 
     <ion-card class="card-row-one">
       <ion-label class="label-space">Total</ion-label>
-      <ion-label class="label-space">25</ion-label>
+      <ion-label class="label-space">{{dash?.numServices}}</ion-label>
     </ion-card>
 
   </div>
@@ -53,17 +53,17 @@
 
     <ion-card class="card-row-two">
       <ion-label class="card-label-two-primary"><ion-icon name="person-outline"></ion-icon>Usuarios</ion-label>
-      <ion-label class="card-label-two-secondary">3</ion-label>
+      <ion-label class="card-label-two-secondary">{{ dash?.numRptUsers }}</ion-label>
     </ion-card>
 
     <ion-card class="card-row-two">
       <ion-label class="card-label-two-primary"><ion-icon name="cube-outline"></ion-icon>Servicios</ion-label>
-      <ion-label class="card-label-two-secondary">25</ion-label>
+      <ion-label class="card-label-two-secondary">{{ dash?.numRptServices }}</ion-label>
     </ion-card>
 
     <ion-card class="card-row-two">
       <ion-label class="card-label-two-primary"><ion-icon name="globe-outline"></ion-icon>Total</ion-label>
-      <ion-label class="card-label-two-secondary">28</ion-label>
+      <ion-label class="card-label-two-secondary">{{dash?.numReports}}</ion-label>
     </ion-card>
 
   </div>
@@ -78,12 +78,12 @@
 
     <ion-card class="card-row-three-primary">
       <ion-label class="label-space">Hoy</ion-label>
-      <ion-label class="label-space">79</ion-label>
+      <ion-label class="label-space">{{ dash?.numVouchersToDay }}</ion-label>
     </ion-card>
 
     <ion-card class="card-row-three-secondary">
       <ion-label class="label-space">Total</ion-label>
-      <ion-label class="label-space">229 562 255</ion-label>
+      <ion-label class="label-space">{{dash?.numVouchers}}</ion-label>
     </ion-card>
 
   </div>

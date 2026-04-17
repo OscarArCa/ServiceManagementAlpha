@@ -1,4 +1,4 @@
-import { Component} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import {
@@ -20,6 +20,8 @@ import {
   cardOutline
 } from 'ionicons/icons';
 import {NotificationsComponent} from "../../layouts/notifications/notifications.component";
+import {DashboardModel} from "../../models/dashboard.model";
+import {Dashboard} from "../../services/dashboard";
 
 @Component({
   selector: 'app-home-admin',
@@ -28,11 +30,23 @@ import {NotificationsComponent} from "../../layouts/notifications/notifications.
   standalone: true,
   imports: [IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, IonButtons, IonMenuButton, IonIcon, NotificationsComponent, IonLabel, IonCard]
 })
-export class HomeAdminPage {
+export class HomeAdminPage implements OnInit {
+
+  public dash: any;
+  private dashboard = inject(Dashboard);
 
   constructor() {
     addIcons({cubeOutline, personOutline, warningOutline, globeOutline, cardOutline});
   }
 
+  ngOnInit() {
+
+    this.dashboard.getDashboardAdmin().subscribe({
+      next: data => {
+        this.dash = data;
+      }
+    });
+
+  }
 
 }

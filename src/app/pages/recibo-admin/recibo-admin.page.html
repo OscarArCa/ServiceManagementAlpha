@@ -26,11 +26,11 @@
   <ion-card class="card-header">
     <div class="logo-content">
       <ion-thumbnail>
-        <ion-img src="assets/Logo.png"></ion-img>
+        <ion-img [src]="'data:'+ voucher?.service?.logo?.tipoFormato + ';base64,' + voucher?.service?.logo?.logo"></ion-img>
       </ion-thumbnail>
     </div>
     <div class="data-content">
-      <ion-label>Superintendencia Nacional de Aduanas y de Administración Tributaria</ion-label>
+      <ion-label>{{ voucher?.service?.nombre }}</ion-label>
     </div>
   </ion-card>
 </ion-header>
@@ -42,22 +42,22 @@
     <div class="content-lb-data">
 
       <ion-label class="lb-primary">Naturaleza de pago:</ion-label>
-      <ion-label class="lb-secondary">variable</ion-label>
+      <ion-label class="lb-secondary">{{ voucher?.service?.naturalezaPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Repartición:</ion-label>
-      <ion-label class="lb-secondary">Equitativa</ion-label>
+      <ion-label class="lb-secondary">{{ voucher?.service?.reparticionPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Modalidad de pago:</ion-label>
-      <ion-label class="lb-secondary">Periódico</ion-label>
+      <ion-label class="lb-secondary">{{ voucher?.service?.modalidadPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Detalle de pago:</ion-label>
-      <ion-label class="lb-secondary">15 dias</ion-label>
+      <ion-label class="lb-secondary">{{ voucher?.service?.periodoPago }}</ion-label>
     </div>
 
     <div class="content-lb-data">
@@ -67,19 +67,44 @@
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Monto:</ion-label>
-      <ion-label class="lb-secondary">S/. 25.000.13</ion-label>
+      <ion-label class="lb-secondary">S/. {{ voucher?.monto }}</ion-label>
     </div>
 
     <div class="content-lb-data">
       <ion-label class="lb-primary">Visibilidad:</ion-label>
-      <ion-label class="lb-secondary">Privado</ion-label>
+      <ion-label class="lb-secondary">{{voucher?.service?.visibilidad}}</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">transferencia a:</ion-label>
+      <ion-label class="lb-secondary">{{voucher?.service?.usuario?.nombres + " " + voucher?.service?.usuario?.apellidos}}</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Comisión:</ion-label>
+      <ion-label class="lb-secondary">{{voucher?.comision}}</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Banco:</ion-label>
+      <ion-label class="lb-secondary">{{voucher?.banco}}</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Fecha de transferencia:</ion-label>
+      <ion-label class="lb-secondary">{{voucher?.createdAt | date:'dd/MM/yyyy'}}</ion-label>
+    </div>
+
+    <div class="content-lb-data">
+      <ion-label class="lb-primary">Hora de transferencia:</ion-label>
+      <ion-label class="lb-secondary">{{voucher?.createdAt | date:'HH:mm:ss'}}</ion-label>
     </div>
 
   </div>
 
   <div class="buttons-container">
-    <ion-button class="btn-download">Descargar PDF</ion-button>
-    <ion-button class="btn-share">Compartir</ion-button>
+    <ion-button class="btn-download" (click)="descargarPDF()">Descargar PDF</ion-button>
+    <ion-button class="btn-share" (click)="compartirRecibo()">Compartir</ion-button>
   </div>
 
 </ion-content>

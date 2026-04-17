@@ -41,6 +41,13 @@ ion-thumbnail{
   height: 60px;
 }
 
+ion-img {
+  width: 100%;           /* Obliga a la imagen a no ser más ancha que el marco */
+  height: 100%;          /* Obliga a la imagen a no ser más alta que el marco */
+  object-fit: cover;     /* 👈 ESTA ES LA CLAVE: Corta la imagen para que rellene el espacio sin deformarse */
+  border-radius: 50%;    /* Si quieres que sea circular como en la foto */
+}
+
 .content-secondary{
   display: flex;
   flex-direction: column;

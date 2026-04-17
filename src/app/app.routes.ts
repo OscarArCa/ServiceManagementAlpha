@@ -49,34 +49,38 @@ export const routes: Routes = [
             .then( m => m.ReportsAdminPage)
       },
       {
-        path: 'detail-service',
+        path: 'detail-service/:id',
         loadComponent: () =>
           import('./pages/detail-service-admin/detail-service-admin.page')
             .then( m => m.DetailServiceAdminPage)
       },
       {
-        path: 'chat',
+        path: 'chat/:id/:fId',
         loadComponent: () =>
           import('./pages/chat-admin/chat-admin.page')
             .then( m => m.ChatAdminPage)
       },
       {
-        path: 'user-details',
+        path: 'user-details/:id/:fId',
         loadComponent: () =>
           import('./pages/user-details-admin/user-details-admin.page')
             .then( m => m.UserDetailsAdminPage)
       },
       {
-        path: 'recibo',
+        path: 'recibo/:id',
         loadComponent: () =>
           import('./pages/recibo-admin/recibo-admin.page')
             .then( m => m.ReciboAdminPage)
       },
       {
-        path: 'report-details',
+        path: 'report-details/:id',
         loadComponent: () =>
           import('./pages/report-details-admin/report-details-admin.page')
             .then( m => m.ReportDetailsAdminPage)
+      },
+      {
+        path: 'profile',
+        loadComponent: () => import('./pages/profile/profile.page').then( m => m.ProfilePage)
       },
       {
         path: '',
@@ -122,28 +126,34 @@ export const routes: Routes = [
             .then( m => m.AfiliatePage)
       },
       {
-        path: 'service-details',
+        path: 'service-details/:id',
         loadComponent: () =>
           import('./pages/service-details/service-details.page')
             .then( m => m.ServiceDetailsPage)
       },
       {
-        path: 'chat',
+        path: 'chat/:id/:fId',
         loadComponent: () =>
           import('./pages/chat/chat.page')
             .then( m => m.ChatPage)
       },
       {
-        path: 'recibo',
+        path: 'recibo/:id',
         loadComponent: () =>
           import('./pages/recibo/recibo.page')
             .then( m => m.ReciboPage)
       },
       {
-        path: 'friend-details',
+        path: 'friend-details/:id/:fId',
         loadComponent: () =>
           import('./pages/friend-details/friend-details.page')
             .then( m => m.FriendDetailsPage)
+      },
+      {
+        path: 'add-service',
+        loadComponent: () =>
+          import('./pages/add-service/add-service.page')
+            .then( m => m.AddServicePage)
       },
       {
         path: '',
@@ -151,5 +161,11 @@ export const routes: Routes = [
         pathMatch: 'full'
       }
     ]
+  },
+  {
+    path: 'register',
+    loadComponent: () =>
+      import('./pages/register/register.page')
+        .then( m => m.RegisterPage)
   }
 ];

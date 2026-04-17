@@ -1,8 +1,8 @@
-import { Component} from '@angular/core';
+import {Component, Input} from '@angular/core';
 import {
   IonButton,
   IonContent,
-  IonHeader, IonIcon,
+  IonHeader, IonIcon, IonLabel,
   IonModal,
   IonTitle,
   IonToolbar
@@ -11,6 +11,7 @@ import {addIcons} from "ionicons";
 import {
   optionsOutline
 } from 'ionicons/icons';
+import {NgIf} from "@angular/common";
 
 @Component({
   selector: 'app-filter-service',
@@ -19,10 +20,14 @@ import {
   imports: [
     IonModal,
     IonButton,
-    IonIcon
+    IonIcon,
+    NgIf,
+    IonLabel
   ]
 })
 export class FilterServiceComponent {
+
+  @Input() typeFilter: any = '';
 
   constructor() {
     addIcons({
