@@ -1,0 +1,64 @@
+<ion-content class="full-contend">
+  <div class="contenedor">
+    <table>
+
+      <tr>
+        <td class="td-size">
+          <ion-thumbnail>
+            <ion-img src="/assets/Logo.png">Logo</ion-img>
+          </ion-thumbnail>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <ion-input [(ngModel)]="nombres" ]type="text" placeholder="Ingresar Nombres"></ion-input>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <ion-input [(ngModel)]="apellidos" )]type="text" placeholder="Ingresar Apellidos"></ion-input>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <ion-input [(ngModel)]="email" ]type="email" placeholder="Ingresar Email"></ion-input>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <ion-input [(ngModel)]="celular" type="number" placeholder="Ingresar Celular"></ion-input>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <ion-input [(ngModel)]="dni" type="number" placeholder="Ingresar DNI"></ion-input>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <ion-input [(ngModel)]="password" type="password" placeholder="Ingresar una Contraseña"></ion-input>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <ion-button (click)="OnRegister()">Registrar</ion-button>
+        </td>
+      </tr>
+
+      <tr>
+        <td>
+          <ion-label routerLink="/login">Iniciar sesión</ion-label>
+          <ion-icon name="arrow-forward-circle-outline"></ion-icon>
+        </td>
+      </tr>
+
+    </table>
+  </div>
+</ion-content>

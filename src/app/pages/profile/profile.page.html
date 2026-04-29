@@ -1,0 +1,197 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>Profile</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons slot="start">
+            <app-notifications></app-notifications>
+          </ion-buttons>
+        </td>
+
+      </tr>
+    </table>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <div class="content-header">
+
+    <div class="avatar-container">
+
+      <ion-avatar>
+        <ion-img [src]="'data:'+userModel?.fotos?.tipoFormato + ';base64,' + userModel?.fotos?.foto"></ion-img>
+      </ion-avatar>
+
+      <div class="edit-btn" (click)="fileInput.click()">
+        <ion-icon name="pencil-outline" slot="icon-only"></ion-icon>
+      </div>
+
+      <input type="file" #fileInput style="display: none" (change)="onFileSelected($event)" accept="image/*">
+
+    </div>
+
+    <ion-label class="lb-user-name">{{userModel?.nombres + " " + userModel?.apellidos}}</ion-label>
+
+    <div class="box-info">
+
+      <div class="box-one"> {{ dsModel?.numFriends }} Amigos </div> <div class="box-two"> {{ dsModel?.numServices }} Servicios </div>
+
+    </div>
+  </div>
+
+  <ion-card>
+
+    <ion-label class=" lb-card-header">
+      <div>
+        <ion-icon name="ribbon-outline"></ion-icon>
+        Mis Datos
+      </div>
+      <div class="btn-box" (click)="OnEditMyData()">
+        <ion-icon [name]="iconNameData" slot="icon-only"></ion-icon>
+      </div>
+    </ion-label>
+
+    <ng-container *ngIf="!editModeOne">
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">Email</ion-label>
+        <ion-label class="lb-input-content">{{ userModel?.email }}</ion-label>
+      </div>
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">Celular</ion-label>
+        <ion-label class="lb-input-content">{{userModel?.celular}}</ion-label>
+      </div>
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">DNI</ion-label>
+        <ion-label class="lb-input-content">{{userModel?.dni}}</ion-label>
+      </div>
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">Fecha de nacimiento</ion-label>
+        <ion-label class="lb-input-content">{{ userModel?.fechaNacimiento | date:'dd/MM/yyyy' }}</ion-label>
+      </div>
+
+      <ion-label class="lb-password-changed">Cambiar Contraseña</ion-label>
+    </ng-container>
+
+    <ng-container *ngIf="editModeOne">
+
+      <ion-input [(ngModel)]="email" type="email" labelPlacement="floating" label="Email" >
+        <ion-icon name="mail-outline" slot="start" class="ic-input"></ion-icon>
+      </ion-input>
+
+      <ion-input [(ngModel)]="celular" type="number" labelPlacement="floating" label="Celular" >
+        <ion-icon name="phone-portrait-outline" slot="start" class="ic-input"></ion-icon>
+      </ion-input>
+
+      <ion-input type="number" labelPlacement="floating" label="DNI" [value]="userModel?.dni" [disabled]="true">
+        <ion-icon name="id-card-outline" slot="start" class="ic-input"></ion-icon>
+      </ion-input>
+
+      <ion-input [(ngModel)]="fechNac" type="date" labelPlacement="floating" label="Fecha de nacimiento">
+        <ion-icon name="calendar-outline" slot="start" class="ic-input"></ion-icon>
+      </ion-input>
+
+
+    </ng-container>
+
+  </ion-card>
+
+  <ion-card>
+
+    <ion-label class=" lb-card-header">
+      <div>
+        <ion-icon name="location-outline"></ion-icon>
+        Ubicación
+      </div>
+      <div class="btn-box" (click)="OnEditMyLocation()">
+        <ion-icon [name]="iconNameLocation" slot="icon-only"></ion-icon>
+      </div>
+    </ion-label>
+
+    <ng-container *ngIf="!editModeTwo">
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">País</ion-label>
+        <ion-label class="lb-input-content">{{ userModel?.ubicacion?.distrito?.provincia?.region?.pais?.nombre }}</ion-label>
+      </div>
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">Región</ion-label>
+        <ion-label class="lb-input-content">{{ userModel?.ubicacion?.distrito?.provincia?.region?.nombre }}</ion-label>
+      </div>
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">Provincia</ion-label>
+        <ion-label class="lb-input-content">{{ userModel?.ubicacion?.distrito?.provincia?.nombre }}</ion-label>
+      </div>
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">Distrito</ion-label>
+        <ion-label class="lb-input-content">{{ userModel?.ubicacion?.distrito?.nombre }}</ion-label>
+      </div>
+
+      <div class="lb-inputs">
+        <ion-label class="lb-input-header">Dirección</ion-label>
+        <ion-label class="lb-input-content">{{ userModel?.ubicacion?.direccion }}</ion-label>
+      </div>
+
+    </ng-container>
+
+    <ng-container *ngIf="editModeTwo">
+
+      <ion-list>
+
+        <ion-item>
+          <ion-icon name="mail-outline" slot="start" class="ic-input"></ion-icon>
+          <ion-select [(ngModel)]="pais" (ionChange)="loadRegions()" placeholder="Selecciona un país">
+            <ion-select-option *ngFor="let c of Country" [value]="c.id">{{ c.nombre }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="mail-outline" slot="start" class="ic-input"></ion-icon>
+          <ion-select [(ngModel)]="region" (ionChange)="loadProvinces()" placeholder="Selecciona una región">
+            <ion-select-option *ngFor="let r of Region" [value]="r.id">{{ r.nombre }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="mail-outline" slot="start" class="ic-input"></ion-icon>
+          <ion-select [(ngModel)]="provincia" (ionChange)="loadDistricts()" placeholder="Selecciona una provincia">
+            <ion-select-option *ngFor="let p of Province" [value]="p.id">{{ p.nombre }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item>
+          <ion-icon name="mail-outline" slot="start" class="ic-input"></ion-icon>
+          <ion-select [(ngModel)]="distrito" placeholder="Selecciona un Distrito">
+            <ion-select-option *ngFor="let d of District" [value]="d.id">{{ d.nombre }}</ion-select-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+
+
+      <ion-input [(ngModel)]="direccion" type="text" labelPlacement="floating" label="Dirección">
+        <ion-icon name="mail-outline" slot="start" class="ic-input"></ion-icon>
+      </ion-input>
+
+    </ng-container>
+
+  </ion-card>
+
+</ion-content>

@@ -1,0 +1,139 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <table>
+      <tr>
+
+        <td>
+          <ion-buttons slot="start">
+            <ion-menu-button></ion-menu-button>
+          </ion-buttons>
+        </td>
+
+        <td>
+          <ion-title>Details Service</ion-title>
+        </td>
+
+        <td class="Icon">
+          <ion-buttons (click)="btnReturn()">
+            <app-button-back></app-button-back>
+          </ion-buttons>
+        </td>
+      </tr>
+    </table>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+
+  <ion-card>
+    <ion-card-header>
+      Insertar Imagen
+    </ion-card-header>
+
+    <ion-select
+      [(ngModel)]="categoria"
+      (ionChange)="loadSubCategorias()"
+      placeholder="Seleccione categoría">
+
+      <ion-select-option
+        *ngFor="let c of Categorias"
+        [value]="c.categoria">
+
+        {{ c.categoria }}
+
+      </ion-select-option>
+
+    </ion-select>
+
+    <ion-select
+      [(ngModel)]="subCategoria"
+      (ionChange)="loadLogos()"
+      placeholder="Seleccione subcategoría">
+
+      <ion-select-option
+        *ngFor="let s of SubCategorias"
+        [value]="s.subCategoria">
+
+        {{ s.subCategoria }}
+
+      </ion-select-option>
+
+    </ion-select>
+
+    <ion-label class="titleLogo">Seleccione un logo</ion-label>
+
+    <div class="content-imgs">
+      <ion-thumbnail *ngFor="let l of logos" (click)="saveLogoId(l.id)" [class.selected]="selectedLogo === l.id">
+        <ion-img src="{{l.logo}}"></ion-img>
+      </ion-thumbnail>
+
+    </div>
+
+  </ion-card>
+
+  <ion-card>
+    <ion-card-header>
+      Datos del servicio
+    </ion-card-header>
+
+    <ion-input [(ngModel)]="Nombre" type="text" placeholder="   Ingresar nombre del servicio"></ion-input>
+
+    <ion-textarea [(ngModel)]="Descrip" placeholder="Ingresar descripcion del servicio"></ion-textarea>
+
+    <ion-input [(ngModel)]="Costo" type="text" placeholder="   Ingresar costo del servicio"></ion-input>
+
+    <div class="content-toggle">
+      <ion-toggle [(ngModel)]="sNaturaleza" justify="space-between"><ion-label class="sub-titles">Naturaleza d pago: </ion-label>{{ naturalezaValue() }}</ion-toggle>
+    </div>
+
+    <div class="content-toggle">
+      <ion-toggle [(ngModel)]="sModalidad" justify="space-between"><ion-label class="sub-titles">Modalidad de pago: </ion-label>{{ modalidadValue() }}</ion-toggle>
+    </div>
+
+    <ng-container *ngIf="sModalidad">
+
+      <ion-select [(ngModel)]="Periodo" placeholder="Periodo de pago">
+        <ion-select-option value="365">365 dias</ion-select-option>
+        <ion-select-option value="30">30 dias</ion-select-option>
+        <ion-select-option value="15">15 dias</ion-select-option>
+      </ion-select>
+
+    </ng-container>
+
+    <ng-container *ngIf="!sModalidad">
+
+      <ion-select placeholder="Fecha fija">
+        <ion-select-option>Fecha actual</ion-select-option>
+        <ion-select-option>El 30 de cada mes</ion-select-option>
+        <ion-select-option>Cada 31 de diciembre</ion-select-option>
+      </ion-select>
+
+    </ng-container>
+
+    <div class="content-toggle">
+      <ion-toggle [(ngModel)]="sReparticion" justify="space-between"><ion-label class="sub-titles">Repartición de pago: </ion-label>{{ reparticionValue() }}</ion-toggle>
+    </div>
+
+    <ng-container *ngIf="!sReparticion">
+
+      <ion-select [(ngModel)]="Porcentaje" placeholder="Porcentaje">
+        <ion-select-option value="5">5%</ion-select-option>
+        <ion-select-option value="10">10%</ion-select-option>
+        <ion-select-option value="20">20%</ion-select-option>
+        <ion-select-option value="30">30%</ion-select-option>
+        <ion-select-option value="40">40%</ion-select-option>
+      </ion-select>
+
+    </ng-container>
+
+    <div class="content-toggle">
+      <ion-toggle [(ngModel)]="sVisible" justify="space-between"><ion-label class="sub-titles">Visibilidad: </ion-label>{{ visibleValue() }}</ion-toggle>
+    </div>
+
+    <div class="btn-content-Full">
+      <ion-button class="btnCreate" (click)="createService()">Save</ion-button>
+    </div>
+
+  </ion-card>
+
+</ion-content>
